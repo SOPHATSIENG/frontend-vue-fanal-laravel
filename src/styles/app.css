@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
+  
+  /* Premium Enterprise Palette */
+  --color-primary: #4f46e5;   /* Indigo 600 - High-end Brand */
+  --color-brand: #4f46e5;     
+  --color-secondary: #6366f1; /* Indigo 500 */
+  --color-accent: #059669;    /* Emerald 600 - Precision Accent */
+  --color-background: #f9fafb; /* Slate 50 - Crisp background */
+  
+  /* Refined Geometry */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+
+  /* Layered Premium Shadows */
+  --shadow-soft: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  --shadow-premium: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+
+  /* Add missing spacing increments for precision */
+  --spacing-4\.5: 1.125rem;
+}
+
+@layer base {
+  :root {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.01em;
+  }
+
+  html {
+    background: var(--color-background);
+  }
+
+  body {
+    @apply text-slate-900 dark:text-slate-100;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .font-data {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .premium-card {
+    @apply bg-white dark:bg-slate-950 border border-slate-100 dark:border-slate-800 shadow-premium rounded-lg transition-all duration-300;
+  }
+}
+
+/* Subtle, app-wide scrollbar styling */
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(71, 85, 105, 0.2);
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
